@@ -1,0 +1,621 @@
+{
+  "name": "car-rental-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.12",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "typescript": "5.5.4"
+  }
+}
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true
+};
+
+module.exports = nextConfig;
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "es2022"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "plugins": [{ "name": "next" }]
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules"]
+}
+:root {
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { padding: 0; margin: 0; }
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  background: #f6f7f9;
+  color: #111827;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.p {
+  margin: 6px 0 0;
+  color: #6b7280;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.row {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 860px) {
+  .row {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    align-items: end;
+  }
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  outline: none;
+  background: white;
+}
+
+.field input:focus {
+  border-color: #9ca3af;
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #fafafa;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+button {
+  padding: 10px 14px;
+  border: 1px solid #111827;
+  border-radius: 12px;
+  background: #111827;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: white;
+  color: #111827;
+  border-color: #d1d5db;
+}
+
+.tableWrap {
+  margin-top: 16px;
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  background: white;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+thead th {
+  text-align: left;
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fafafa;
+}
+
+tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.small {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  color: #991b1b;
+}
+import "./globals.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Car Rental Collector",
+  description: "Compare car rental offers across sources"
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="bg">
+      <body>
+        <div className="container">{children}</div>
+      </body>
+    </html>
+  );
+}
+import "./globals.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Car Rental Collector",
+  description: "Compare car rental offers across sources"
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="bg">
+      <body>
+        <div className="container">{children}</div>
+      </body>
+    </html>
+  );
+}
+export type Source = "discovercars" | "rentalcars" | "carjet";
+
+export type SearchRequest = {
+  sources: Source[];
+  location: string;
+  pickupAt: string;  // ISO string
+  dropoffAt: string; // ISO string
+  currency?: string; // default EUR
+};
+
+export type Offer = {
+  id: string;
+  source: Source;
+  supplier: string;
+  carModel: string;
+  totalPrice: number;
+  currency: string;
+};
+import { Offer, SearchRequest } from "@/lib/types";
+
+function seededRandom(seed: number) {
+  let t = seed + 0x6d2b79f5;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+export async function searchDiscoverCarsMock(req: SearchRequest): Promise<Offer[]> {
+  const seed = req.location.length + Date.parse(req.pickupAt) / 100000000 + Date.parse(req.dropoffAt) / 100000000;
+  const r = seededRandom(Math.floor(seed));
+
+  const suppliers = ["Hertz", "Avis", "Europcar", "Sixt", "Budget"];
+  const models = ["VW Polo or similar", "Toyota Yaris or similar", "Skoda Octavia or similar", "Kia Sportage or similar"];
+
+  const count = 4 + Math.floor(r * 3);
+  const offers: Offer[] = [];
+
+  for (let i = 0; i < count; i++) {
+    const rr = seededRandom(Math.floor(seed) + i * 97);
+    const supplier = suppliers[Math.floor(rr * suppliers.length)];
+    const model = models[Math.floor(seededRandom(Math.floor(seed) + i * 31) * models.length)];
+
+    const base = 120 + rr * 240;
+    offers.push({
+      id: `dc_${i}_${Date.now()}`,
+      source: "discovercars",
+      supplier,
+      carModel: model,
+      totalPrice: Math.round(base * 100) / 100,
+      currency: req.currency ?? "EUR"
+    });
+  }
+
+  // симулираме latency
+  await new Promise((res) => setTimeout(res, 250));
+  return offers;
+}
+import { Offer, SearchRequest } from "@/lib/types";
+
+export async function searchRentalcarsMock(req: SearchRequest): Promise<Offer[]> {
+  const suppliers = ["Green Motion", "Enterprise", "Alamo", "National", "Thrifty"];
+  const models = ["Peugeot 208 or similar", "Renault Clio or similar", "VW Golf or similar", "Nissan Qashqai or similar"];
+
+  const offers: Offer[] = [];
+  const base = 140 + (req.location.charCodeAt(0) % 10) * 8;
+
+  for (let i = 0; i < 5; i++) {
+    const price = base + i * 22 + (Date.parse(req.pickupAt) % 17);
+    offers.push({
+      id: `rc_${i}_${Date.now()}`,
+      source: "rentalcars",
+      supplier: suppliers[i % suppliers.length],
+      carModel: models[i % models.length],
+      totalPrice: Math.round(price * 100) / 100,
+      currency: req.currency ?? "EUR"
+    });
+  }
+
+  await new Promise((res) => setTimeout(res, 350));
+  return offers;
+}
+import { Offer, SearchRequest } from "@/lib/types";
+
+export async function searchCarjetMock(req: SearchRequest): Promise<Offer[]> {
+  const suppliers = ["Goldcar", "OK Mobility", "Centauro", "Firefly", "ACE"];
+  const models = ["Fiat 500 or similar", "Hyundai i20 or similar", "Seat Leon or similar", "Dacia Duster or similar"];
+
+  const offers: Offer[] = [];
+  const locFactor = req.location.length * 3;
+
+  for (let i = 0; i < 4; i++) {
+    const price = 110 + locFactor + i * 30 + ((Date.parse(req.dropoffAt) - Date.parse(req.pickupAt)) / 86400000) * 8;
+    offers.push({
+      id: `cj_${i}_${Date.now()}`,
+      source: "carjet",
+      supplier: suppliers[(i + req.location.length) % suppliers.length],
+      carModel: models[(i + 2) % models.length],
+      totalPrice: Math.round(price * 100) / 100,
+      currency: req.currency ?? "EUR"
+    });
+  }
+
+  await new Promise((res) => setTimeout(res, 300));
+  return offers;
+}
+import { SearchRequest, Offer, Source } from "@/lib/types";
+import { searchDiscoverCarsMock } from "./discovercars.mock";
+import { searchRentalcarsMock } from "./rentalcars.mock";
+import { searchCarjetMock } from "./carjet.mock";
+
+export async function searchBySource(source: Source, req: SearchRequest): Promise<Offer[]> {
+  switch (source) {
+    case "discovercars":
+      return searchDiscoverCarsMock(req);
+    case "rentalcars":
+      return searchRentalcarsMock(req);
+    case "carjet":
+      return searchCarjetMock(req);
+    default:
+      return [];
+  }
+}
+import { NextResponse } from "next/server";
+import { searchBySource } from "@/lib/providers";
+import { SearchRequest, Offer, Source } from "@/lib/types";
+
+function isIso(s: string) {
+  const d = new Date(s);
+  return !Number.isNaN(d.getTime()) && s.includes("T");
+}
+
+function uniqBy<T>(arr: T[], key: (x: T) => string) {
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (const item of arr) {
+    const k = key(item);
+    if (!seen.has(k)) {
+      seen.add(k);
+      out.push(item);
+    }
+  }
+  return out;
+}
+
+export async function POST(req: Request) {
+  let body: SearchRequest;
+
+  try {
+    body = (await req.json()) as SearchRequest;
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+  }
+
+  const sources = body.sources ?? [];
+  const location = (body.location ?? "").trim();
+  const pickupAt = body.pickupAt;
+  const dropoffAt = body.dropoffAt;
+  const currency = (body.currency ?? "EUR").toUpperCase();
+
+  const allowedSources: Source[] = ["discovercars", "rentalcars", "carjet"];
+  if (!Array.isArray(sources) || sources.length === 0 || sources.some((s) => !allowedSources.includes(s))) {
+    return NextResponse.json({ error: "Select at least one valid source." }, { status: 400 });
+  }
+
+  if (!location) return NextResponse.json({ error: "Location is required." }, { status: 400 });
+  if (!pickupAt || !dropoffAt || !isIso(pickupAt) || !isIso(dropoffAt)) {
+    return NextResponse.json({ error: "Pickup/Dropoff must be valid ISO datetime." }, { status: 400 });
+  }
+
+  const p = new Date(pickupAt).getTime();
+  const d = new Date(dropoffAt).getTime();
+  if (d <= p) return NextResponse.json({ error: "Dropoff must be after pickup." }, { status: 400 });
+
+  const normalizedReq: SearchRequest = { sources, location, pickupAt, dropoffAt, currency };
+
+  const results = await Promise.allSettled(sources.map((s) => searchBySource(s, normalizedReq)));
+
+  const offers: Offer[] = [];
+  const errors: { source: string; error: string }[] = [];
+
+  for (let i = 0; i < results.length; i++) {
+    const source = sources[i];
+    const r = results[i];
+    if (r.status === "fulfilled") offers.push(...r.value);
+    else errors.push({ source, error: r.reason?.message ?? String(r.reason) });
+  }
+
+  // дедупликация по source+supply+model+price
+  const deduped = uniqBy(offers, (o) => `${o.source}|${o.supplier}|${o.carModel}|${o.totalPrice}|${o.currency}`);
+
+  // сортиране по цена
+  deduped.sort((a, b) => a.totalPrice - b.totalPrice);
+
+  return NextResponse.json({ offers: deduped, errors });
+}
+"use client";
+
+import React, { useMemo, useState } from "react";
+import type { Offer, Source } from "@/lib/types";
+
+const SOURCE_LABEL: Record<Source, string> = {
+  discovercars: "DiscoverCars",
+  rentalcars: "Rentalcars",
+  carjet: "Carjet"
+};
+
+function toLocalIsoInputValue(d: Date) {
+  // datetime-local expects: YYYY-MM-DDTHH:mm
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const yyyy = d.getFullYear();
+  const mm = pad(d.getMonth() + 1);
+  const dd = pad(d.getDate());
+  const hh = pad(d.getHours());
+  const mi = pad(d.getMinutes());
+  return `${yyyy}-${mm}-${dd}T${hh}:${mi}`;
+}
+
+function inputLocalToIsoString(value: string) {
+  // treat as local time, convert to ISO string
+  const d = new Date(value);
+  return d.toISOString();
+}
+
+export default function Page() {
+  const now = useMemo(() => new Date(), []);
+  const later = useMemo(() => new Date(Date.now() + 3 * 24 * 60 * 60 * 1000), []);
+
+  const [location, setLocation] = useState("SOF");
+  const [pickupLocal, setPickupLocal] = useState(toLocalIsoInputValue(now));
+  const [dropoffLocal, setDropoffLocal] = useState(toLocalIsoInputValue(later));
+
+  const [sources, setSources] = useState<Source[]>(["discovercars", "rentalcars", "carjet"]);
+  const [loading, setLoading] = useState(false);
+  const [offers, setOffers] = useState<Offer[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  const toggleSource = (s: Source) => {
+    setSources((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
+  };
+
+  async function onSearch() {
+    setError(null);
+    setOffers([]);
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sources,
+          location,
+          pickupAt: inputLocalToIsoString(pickupLocal),
+          dropoffAt: inputLocalToIsoString(dropoffLocal),
+          currency: "EUR"
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error ?? "Search failed");
+
+      setOffers(data.offers ?? []);
+      if (data.errors?.length) {
+        // показваме само кратко предупреждение
+        console.warn("Provider errors:", data.errors);
+      }
+    } catch (e: any) {
+      setError(e?.message ?? "Unexpected error");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function onReset() {
+    setOffers([]);
+    setError(null);
+    setSources(["discovercars", "rentalcars", "carjet"]);
+    setLocation("SOF");
+    setPickupLocal(toLocalIsoInputValue(new Date()));
+    setDropoffLocal(toLocalIsoInputValue(new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)));
+  }
+
+  return (
+    <main>
+      <div className="card" style={{ padding: 16, marginBottom: 16 }}>
+        <h1 className="h1">Car Rental Collector (MVP)</h1>
+        <p className="p">Избери източници, локация и период. Резултатите излизат в таблица отдолу.</p>
+      </div>
+
+      <div className="card">
+        <div className="form">
+          <div className="field">
+            <label>Източници</label>
+            <div className="sources">
+              {(Object.keys(SOURCE_LABEL) as Source[]).map((s) => (
+                <label key={s} className="badge">
+                  <input
+                    type="checkbox"
+                    checked={sources.includes(s)}
+                    onChange={() => toggleSource(s)}
+                  />
+                  {SOURCE_LABEL[s]}
+                </label>
+              ))}
+            </div>
+            <div className="small" style={{ marginTop: 6 }}>
+              * В момента са mock данни. По-късно сменяме provider-ите с реални API/конектори.
+            </div>
+          </div>
+
+          <div className="row">
+            <div className="field">
+              <label>Локация (град или код, напр. SOF)</label>
+              <input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="SOF" />
+            </div>
+
+            <div className="field">
+              <label>Pick-up (локално време)</label>
+              <input type="datetime-local" value={pickupLocal} onChange={(e) => setPickupLocal(e.target.value)} />
+            </div>
+
+            <div className="field">
+              <label>Drop-off (локално време)</label>
+              <input type="datetime-local" value={dropoffLocal} onChange={(e) => setDropoffLocal(e.target.value)} />
+            </div>
+          </div>
+
+          <div className="actions">
+            <button onClick={onSearch} disabled={loading || sources.length === 0}>
+              {loading ? "Търся..." : "Търси"}
+            </button>
+            <button className="secondary" onClick={onReset} disabled={loading}>
+              Reset
+            </button>
+          </div>
+
+          {error && <div className="error">{error}</div>}
+        </div>
+      </div>
+
+      <div className="tableWrap" style={{ marginTop: 16 }}>
+        <table>
+          <thead>
+            <tr>
+              <th>Източник</th>
+              <th>Компания</th>
+              <th>Модел</th>
+              <th>Цена за периода</th>
+            </tr>
+          </thead>
+          <tbody>
+            {offers.length === 0 ? (
+              <tr>
+                <td colSpan={4} className="small" style={{ padding: 14 }}>
+                  Няма резултати. Попълни параметрите и натисни “Търси”.
+                </td>
+              </tr>
+            ) : (
+              offers.map((o) => (
+                <tr key={o.id}>
+                  <td>{SOURCE_LABEL[o.source]}</td>
+                  <td>{o.supplier}</td>
+                  <td>{o.carModel}</td>
+                  <td className="mono">
+                    {o.totalPrice.toFixed(2)} {o.currency}
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  );
+}
